@@ -1,13 +1,29 @@
 CXX ?= g++
-CXXFLAGS = -std=c++17 -O2 -Wall -Wextra
+CXXFLAGS = -std=c++17 -O2 -Wall -Wextra -Wpedantic
+PREFIX ?= /usr/local
 
-findbig: findbig.cpp
-	$(CXX) $(CXXFLAGS) -o findbig findbig.cpp
+OBJS = findbig.o scanner.o
 
-test: findbig
+all: findbig
+
+findbig: $(OBJS)
+	$(CXX) $(CXXFLAGS) -o $@ $(OBJS)
+
+test_unit: test_unit.o scanner.o
+	$(CXX) $(CXXFLAGS) -o $@ test_unit.o scanner.o
+
+%.o: %.cpp findbig.hpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+test: findbig test_unit
+	./test_unit
 	./test.sh
 
-clean:
-	rm -f findbig
+install: findbig
+	install -d "$(DESTDIR)$(PREFIX)/bin"
+	install -m 755 findbig "$(DESTDIR)$(PREFIX)/bin/findbig"
 
-.PHONY: test clean
+clean:
+	rm -f findbig test_unit *.o
+
+.PHONY: all test install clean

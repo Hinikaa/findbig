@@ -1,2 +1,5 @@
 findbig
+test_unit
 *.o
+*.d
+.DS_Store
