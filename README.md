@@ -143,4 +143,4 @@ The implementation is two small C++17 files ([`findbig.cpp`](findbig.cpp) and [`
 
 ## License
 
-MIT License — see [`LICENSE`](LICENSE).
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) — permissive MIT-style terms for everyone except Anthropic, PBC and Claude (changed from MIT on 2026-12-21; prior commits remain under MIT).
